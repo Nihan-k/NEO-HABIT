@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-background: #09090b;
+  --color-cyber-card: #18181b;
+  --color-cyber-primary: #22d3ee;
+  --color-cyber-secondary: #d946ef;
+  --color-cyber-accent: #8b5cf6;
+  --color-cyber-success: #34d399;
+  --color-cyber-warning: #fbbf24;
+  --color-cyber-danger: #f43f5e;
+  --color-cyber-muted: #71717a;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 5px #22d3ee, 0 0 10px #22d3ee;
+    }
+
+    100% {
+      box-shadow: 0 0 20px #d946ef, 0 0 30px #d946ef;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-background text-white font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-cyber-primary text-black font-bold rounded hover:bg-cyan-300 transition-colors shadow-[0_0_10px_#22d3ee80];
+  }
+
+  .card {
+    @apply bg-cyber-card border border-white/10 rounded-xl p-4 backdrop-blur-sm;
+  }
+
+  .neon-text {
+    @apply text-cyber-primary drop-shadow-[0_0_5px_#22d3eecc];
+  }
+}
